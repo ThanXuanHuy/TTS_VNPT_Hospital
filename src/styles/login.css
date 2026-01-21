@@ -1,0 +1,167 @@
+html, body, #root {
+    height: 100%;
+    overflow: hidden;
+}
+.login {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #0c76c5, #0a66b3);
+}
+
+/* LEFT PANEL */
+.login__left {
+  position: absolute;
+  inset: 0;          /* full màn hình */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #fff;
+  z-index: 1;
+}
+
+/* ===== HEADER BAR ===== */
+.login__leftHeader {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 14px 40px;
+    background: rgba(0, 60, 120, 0.55); 
+    backdrop-filter: blur(2px);
+    position: relative;
+    z-index: 2;
+}
+
+.login__leftLogo {
+    width: 44px;
+    height: auto;
+}
+
+.login__leftTitle {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.1;
+}
+
+.login__leftSub {
+    font-size: 20px;
+    opacity: 0.95;
+    margin-top: 6px;
+}
+
+/* ===== CENTER IMAGE ===== */
+.login__leftCenter {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;  
+    padding: 0;
+}
+
+.login__leftImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== FOOTER BAR ===== */
+.login__leftFooter {
+    padding: 14px 40px;
+    background: rgba(0, 60, 120, 0.55); 
+    backdrop-filter: blur(2px);
+    font-size: 15px;
+    line-height: 1.55;
+    opacity: 0.95;
+    position: relative;
+    z-index: 2;
+}
+
+/* subtle polygon shapes (nằm dưới nội dung) */
+.login__left::before,
+.login__left::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.10), transparent 35%),
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,0.10), transparent 35%),
+        radial-gradient(circle at 35% 75%, rgba(255,255,255,0.08), transparent 35%);
+    pointer-events: none;
+    transform: rotate(-6deg);
+}
+
+/* RIGHT PANEL */
+.login__right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 45%;               
+  background: #fff;
+  border-top-left-radius: 80px;
+  border-bottom-left-radius: 80px;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+.login__card {
+    width: min(420px, 90%);
+    background: transparent;   /* 🔥 bỏ nền */
+    border-radius: 0;          /* 🔥 bỏ bo góc */
+    padding: 0;                /* 🔥 bỏ padding khung */
+    box-shadow: none;          /* 🔥 bỏ shadow */
+}
+
+.login__cardTitle {
+    margin: 0 0 6px !important;
+    font-weight: 800 !important;
+}
+
+.login__subtitle {
+    color: rgba(0, 0, 0, 0.55);
+    margin-bottom: 22px;
+}
+
+.login__input :is(.ant-input, .ant-input-affix-wrapper) {
+    border-radius: 12px;
+}
+
+.login__passwordRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.login__passwordLabel {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.88);
+}
+
+.login__forgot {
+    font-size: 13px;
+}
+
+.login__remember {
+    margin-top: -6px;
+}
+
+.login__submit {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+    .login__left {
+        min-height: 300px;
+        padding: 42px 24px;
+    }
+}
